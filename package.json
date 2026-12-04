@@ -12,7 +12,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "build:mobile": "cross-env BUILD_TARGET=mobile next build",
+    "build:mobile": "node scripts/build-mobile.mjs",
     "android:init": "npm run build:mobile && cap add android && npm run android:icons && cap sync android",
     "android:icons": "capacitor-assets generate --android --iconBackgroundColor \"#0b0b10\" --iconBackgroundColorDark \"#0b0b10\" --splashBackgroundColor \"#0b0b10\" --splashBackgroundColorDark \"#0b0b10\"",
     "android:sync": "npm run build:mobile && cap sync android",

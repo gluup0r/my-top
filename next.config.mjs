@@ -2,7 +2,7 @@
  * Дві збірки з одного коду:
  *  - веб (за замовчуванням): Next.js-сервер із роутами /api/tmdb/*
  *  - mobile (BUILD_TARGET=mobile): статичний експорт у ./out для Capacitor/Android.
- *    pageExtensions = ['tsx'] виключає route.ts — статичний експорт не підтримує серверні роути.
+ *    Серверні роути /api на час цієї збірки ховає scripts/build-mobile.mjs.
  */
 const isMobile = process.env.BUILD_TARGET === 'mobile';
 
@@ -15,7 +15,6 @@ const nextConfig = {
   ...(isMobile
     ? {
         output: 'export',
-        pageExtensions: ['tsx'],
         images: { unoptimized: true },
       }
     : {
