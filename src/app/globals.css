@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #0b0b10;
+}
+
+body {
+  @apply text-white antialiased;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Noto Sans',
+    sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  /* Без «pull-to-refresh» у standalone-режимі під час перетягування */
+  overscroll-behavior-y: none;
+}
+
+/* 16px — щоб мобільні браузери не зумили сторінку при фокусі */
+input,
+textarea {
+  font-size: 16px;
+}
+
+/* Прибираємо системний хрестик у type="search" */
+input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+/* Повзунок оцінки: великий «бігунок» під палець */
+.rating-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+.rating-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #fbbf24 var(--fill), rgba(255, 255, 255, 0.1) var(--fill));
+}
+.rating-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  margin-top: -10px;
+  border-radius: 9999px;
+  background: #fbbf24;
+  border: 5px solid #15151d;
+  box-shadow: 0 0 0 2px #fbbf24;
+}
+.rating-slider::-moz-range-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.rating-slider::-moz-range-progress {
+  height: 10px;
+  border-radius: 9999px;
+  background: #fbbf24;
+}
+.rating-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #fbbf24;
+  border: 5px solid #15151d;
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  /* Тактильний відгук для кнопок */
+  .tap {
+    @apply select-none transition-transform duration-100 active:scale-95;
+  }
+}

@@ -1,0 +1,18 @@
+node_modules
+.next
+out
+.env*.local
+.env
+next-env.d.ts
+*.tsbuildinfo
+certificates
+.DS_Store
+
+# Android-проєкт генерується командою `npm run android:init`
+android/
+
+# Ключ підпису APK — НІКОЛИ не комітьте (він іде в GitHub Secrets)
+signing/
+*.p12
+*.jks
+*.keystore
